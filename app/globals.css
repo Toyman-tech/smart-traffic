@@ -1,12 +1,36 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
+    --background: #F1F5F9;
+    --foreground: #0F172A;
+    --card-bg: #FFFFFF;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-border-glow: rgba(14, 165, 233, 0.2);
+    --scrollbar-track: #F1F5F9;
+    --scrollbar-thumb: #CBD5E1;
+    --scrollbar-thumb-hover: #94A3B8;
+    --danger-pulse-from: rgba(239, 68, 68, 0.3);
+    --danger-pulse-to: rgba(239, 68, 68, 0.6);
+    --danger-pulse-shadow-from: rgba(239, 68, 68, 0.05);
+    --danger-pulse-shadow-to: rgba(239, 68, 68, 0.15);
+  }
+
+  .dark {
     --background: #0B0F19;
     --foreground: #F3F4F6;
     --card-bg: rgba(17, 24, 39, 0.75);
     --card-border: rgba(255, 255, 255, 0.08);
     --card-border-glow: rgba(34, 211, 238, 0.2);
+    --scrollbar-track: #0B0F19;
+    --scrollbar-thumb: #1E293B;
+    --scrollbar-thumb-hover: #334155;
+    --danger-pulse-from: rgba(244, 63, 94, 0.4);
+    --danger-pulse-to: rgba(244, 63, 94, 0.8);
+    --danger-pulse-shadow-from: rgba(244, 63, 94, 0.25);
+    --danger-pulse-shadow-to: rgba(244, 63, 94, 0.45);
   }
 
   body {
@@ -24,30 +48,44 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--card-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.dark .glass-card {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
 .glass-card:hover {
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.08), 0 8px 20px -6px rgba(14, 165, 233, 0.08);
+}
+
+.dark .glass-card:hover {
   border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
 }
 
 .glass-card-danger {
-  background: rgba(30, 15, 20, 0.85);
+  background: rgba(254, 242, 242, 0.9);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 63, 94, 0.4);
-  box-shadow: 0 0 25px rgba(244, 63, 94, 0.25);
+  border: 1px solid var(--danger-pulse-from);
+  box-shadow: 0 0 25px var(--danger-pulse-shadow-to);
   animation: danger-pulse 2s infinite ease-in-out;
+}
+
+.dark .glass-card-danger {
+  background: rgba(30, 15, 20, 0.85);
 }
 
 @keyframes danger-pulse {
   0%, 100% {
-    border-color: rgba(244, 63, 94, 0.4);
-    box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+    border-color: var(--danger-pulse-from);
+    box-shadow: 0 0 15px var(--danger-pulse-shadow-from);
   }
   50% {
-    border-color: rgba(244, 63, 94, 0.8);
-    box-shadow: 0 0 30px rgba(244, 63, 94, 0.45);
+    border-color: var(--danger-pulse-to);
+    box-shadow: 0 0 30px var(--danger-pulse-shadow-to);
   }
 }
 
@@ -83,21 +121,29 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0F19;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Subtle tech grid background */
 .tech-grid-bg {
   background-size: 40px 40px;
   background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+  transition: background-image 0.3s ease;
+}
+
+.dark .tech-grid-bg {
+  background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
+
 
